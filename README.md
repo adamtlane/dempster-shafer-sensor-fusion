@@ -20,6 +20,7 @@ Dempster-Shafer fusion, naive Bayesian fusion, Yager's combination rule, and an 
 ## Paper and slides
 
 - [Case study paper (PDF)](paper/Lane-DS-Fusion-Case-Study-Paper.pdf)
+- [Case study paper (LaTeX source)](paper/Lane-DS-Fusion-Case-Study-Paper.tex)
 - [Presentation slides (PDF)](slides/Lane-DS-Fusion-Presentation.pdf)
 
 ## Repository contents
@@ -38,6 +39,7 @@ Dempster-Shafer fusion, naive Bayesian fusion, Yager's combination rule, and an 
 | `run_timing.py` | Runtime against frame size |
 | `DS_Fusion_Walkthrough.ipynb` | Step by step walkthrough of the method and results |
 | `results/` | CSV summaries, figures, and run logs from the runs reported in the paper |
+| `paper/` | Case study paper as PDF and LaTeX source. The source reads its figures from `results/` |
 
 ## Running it
 
@@ -51,6 +53,8 @@ python run_extensions.py         # Yager, oracle, and seed replication, under on
 python run_timing.py             # runtime study, about one minute
 jupyter notebook DS_Fusion_Walkthrough.ipynb
 ```
+
+To rebuild the paper from source, run `latexmk -pdf Lane-DS-Fusion-Case-Study-Paper.tex` inside `paper/`. It needs only a standard TeX distribution and reads the figures in `results/`, so rerunning the experiment scripts refreshes the figures in the paper.
 
 All randomness flows from the fixed seed `605745`, and each grid cell draws from its own stream, so rerunning the scripts reproduces the CSV files exactly.
 
